@@ -19,10 +19,14 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.villastock.villastock.data.FakeUserManager
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.villastock.villastock.viewmodel.AuthViewModel
 
 @Composable
-fun LoginScreen(navController: NavController){
+fun LoginScreen(
+    navController: NavController,
+    viewModel: AuthViewModel
+) {
 
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -120,30 +124,28 @@ fun LoginScreen(navController: NavController){
 
             Spacer(modifier = Modifier.height(20.dp))
 
-
-            // BOTÓN CON VALIDACIÓN CORRECTA
+            // 🔥 BOTÓN LOGIN REAL
             Button(
                 onClick = {
 
-                    if (FakeUserManager.email.isEmpty()) {
-                        error = "Primero debes registrarte"
-                        return@Button
-                    }
                     when {
-
                         email.isEmpty() || password.isEmpty() -> {
                             error = "Ingresa tus credenciales"
                         }
 
-                        email != FakeUserManager.email || password != FakeUserManager.password -> {
-                            error = "Credenciales incorrectas"
-                        }
-
                         else -> {
-                            error = ""
+                            viewModel.login(email, password) { success ->
 
-                            navController.navigate("home") {
-                                popUpTo("login") { inclusive = true }
+                                if (success) {
+                                    error = ""
+
+                                    navController.navigate("home") {
+                                        popUpTo("login") { inclusive = true }
+                                    }
+
+                                } else {
+                                    error = "Credenciales incorrectas"
+                                }
                             }
                         }
                     }
@@ -159,7 +161,7 @@ fun LoginScreen(navController: NavController){
                 Text("Iniciar Sesión")
             }
 
-            
+            // ERROR
             if (error.isNotEmpty()) {
                 Text(
                     text = error,
@@ -169,7 +171,6 @@ fun LoginScreen(navController: NavController){
             }
 
             Spacer(modifier = Modifier.height(30.dp))
-
 
             Row(verticalAlignment = Alignment.CenterVertically) {
 

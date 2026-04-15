@@ -20,12 +20,14 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.villastock.villastock.data.FakeUserManager
+import com.villastock.villastock.viewmodel.AuthViewModel
 
 @Composable
-fun RegisterScreen(navController: NavController) {
+fun RegisterScreen(
+    navController: NavController,
+    authViewModel: AuthViewModel
+) {
 
-    // 🔹 Estados
     var nombre by remember { mutableStateOf("") }
     var tienda by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -36,7 +38,7 @@ fun RegisterScreen(navController: NavController) {
     var confirmPasswordVisible by remember { mutableStateOf(false) }
     var acceptedTerms by remember { mutableStateOf(false) }
 
-    var error by remember { mutableStateOf("") } // 🔥 FALTABA ESTO
+    var error by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -44,7 +46,7 @@ fun RegisterScreen(navController: NavController) {
             .background(Color(0xFFF2F4F7))
     ) {
 
-        // 🔹 HEADER
+        // HEADER
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -61,75 +63,40 @@ fun RegisterScreen(navController: NavController) {
             }
         }
 
-        // 🔹 CONTENIDO
         Column(
             modifier = Modifier
                 .padding(24.dp)
                 .verticalScroll(rememberScrollState())
         ) {
 
-            Text(
-                text = "Crear Cuenta",
-                fontSize = 26.sp,
-                color = Color(0xFF1B2B41)
-            )
-
-            Text(
-                text = "Empieza a gestionar tu inventario",
-                color = Color.Gray
-            )
+            Text("Crear Cuenta", fontSize = 26.sp, color = Color(0xFF1B2B41))
+            Text("Empieza a gestionar tu inventario", color = Color.Gray)
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // 🔹 NOMBRE
-            Text("NOMBRE COMPLETO")
-            Spacer(modifier = Modifier.height(6.dp))
-
+            // NOMBRE
             OutlinedTextField(
                 value = nombre,
                 onValueChange = { nombre = it },
                 leadingIcon = { Icon(Icons.Default.Person, null) },
                 placeholder = { Text("Nombre completo") },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(15.dp))
 
-            // 🔹 TIENDA
-            Text("NOMBRE DE LA TIENDA")
-            Spacer(modifier = Modifier.height(6.dp))
-
-            OutlinedTextField(
-                value = tienda,
-                onValueChange = { tienda = it },
-                leadingIcon = { Icon(Icons.Default.Store, null) },
-                placeholder = { Text("Mi tienda") },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
-            )
-
-            Spacer(modifier = Modifier.height(15.dp))
-
-            // 🔹 EMAIL
-            Text("CORREO ELECTRÓNICO")
-            Spacer(modifier = Modifier.height(6.dp))
-
+            // EMAIL
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
                 leadingIcon = { Icon(Icons.Default.Email, null) },
                 placeholder = { Text("correo@ejemplo.com") },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(15.dp))
 
-            // 🔹 PASSWORD
-            Text("CONTRASEÑA")
-            Spacer(modifier = Modifier.height(6.dp))
-
+            // PASSWORD
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
@@ -138,75 +105,51 @@ fun RegisterScreen(navController: NavController) {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
                             if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = null
+                            null
                         )
                     }
                 },
-                placeholder = { Text("Mínimo 8 caracteres") },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation()
+                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                placeholder = { Text("Contraseña") },
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(15.dp))
 
-            // 🔹 CONFIRM PASSWORD
-            Text("CONFIRMAR CONTRASEÑA")
-            Spacer(modifier = Modifier.height(6.dp))
-
+            // CONFIRM PASSWORD
             OutlinedTextField(
                 value = confirmPassword,
                 onValueChange = { confirmPassword = it },
                 leadingIcon = { Icon(Icons.Default.Lock, null) },
                 trailingIcon = {
-                    IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
+                    IconButton(
+                        onClick = { confirmPasswordVisible = !confirmPasswordVisible }
+                    ) {
                         Icon(
                             if (confirmPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                             contentDescription = null
                         )
                     }
                 },
-                placeholder = { Text("Repite tu contraseña") },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation()
+                visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                placeholder = { Text("Repite contraseña") },
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(15.dp))
 
-            // 🔹 TÉRMINOS
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            // CHECK
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
                     checked = acceptedTerms,
                     onCheckedChange = { acceptedTerms = it }
                 )
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                Text(
-                    text = buildAnnotatedString {
-                        append("Acepto los ")
-
-                        withStyle(SpanStyle(color = Color(0xFFFF8C2A))) {
-                            append("Términos y Condiciones")
-                        }
-
-                        append(" y la ")
-
-                        withStyle(SpanStyle(color = Color(0xFFFF8C2A))) {
-                            append("Política de Privacidad")
-                        }
-                    },
-                    modifier = Modifier.weight(1f)
-                )
+                Text("Acepto términos")
             }
 
             Spacer(modifier = Modifier.height(15.dp))
 
-            // 🔹 BOTÓN
+            // BOTÓN
             Button(
                 onClick = {
 
@@ -224,51 +167,39 @@ fun RegisterScreen(navController: NavController) {
                         }
 
                         else -> {
-                            FakeUserManager.nombre = nombre
-                            FakeUserManager.email = email
-                            FakeUserManager.password = password
+                            authViewModel.register(
+                                nombre,
+                                email,
+                                password
+                            ) { success ->
 
-                            error = ""
-
-                            navController.navigate("login") {
-                                popUpTo("register") { inclusive = true }
+                                if (success) {
+                                    navController.navigate("login") {
+                                        popUpTo("register") { inclusive = true }
+                                    }
+                                } else {
+                                    error = "El usuario ya existe"
+                                }
                             }
                         }
                     }
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(55.dp),
-                shape = RoundedCornerShape(20.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFE67E22)
-                )
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Crear Cuenta")
             }
 
-            // 🔹 ERROR
             if (error.isNotEmpty()) {
-                Text(
-                    text = error,
-                    color = Color.Red,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
+                Text(error, color = Color.Red)
             }
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // 🔹 LOGIN LINK
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center
-            ) {
-
+            Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
                 Text("¿Ya tienes cuenta? ")
-
                 Text(
-                    text = "Inicia Sesión",
-                    color = Color(0xFF24476B),
+                    "Inicia sesión",
+                    color = Color.Blue,
                     modifier = Modifier.clickable {
                         navController.navigate("login")
                     }
