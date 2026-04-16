@@ -27,7 +27,7 @@ import com.villastock.villastock.ui.home.BottomBar
 fun HomeScreen(
     navController: NavController,
     productViewModel: ProductViewModel,
-    userName: String // 🔥 ahora viene desde login/registro
+    userName: String
 ) {
 
     LaunchedEffect(Unit) {
@@ -36,13 +36,13 @@ fun HomeScreen(
 
     val products = productViewModel.products
 
-    // 🔹 TOTAL PRENDAS
+    // TOTAL PRENDAS
     val totalPrendas = products.sumOf { it.cantidad }
 
-    // 🔹 STOCK BAJO
+    // STOCK BAJO
     val lowStock = products.any { it.cantidad <= 5 }
 
-    // 🔹 ÚLTIMOS 5 PRODUCTOS
+    // ÚLTIMOS 5 PRODUCTOS
     val recentProducts = products.takeLast(5).reversed()
 
     Scaffold(
@@ -58,7 +58,7 @@ fun HomeScreen(
                 .padding(16.dp)
         ) {
 
-            // 🔹 HEADER
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -67,7 +67,7 @@ fun HomeScreen(
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
 
-                    // 🔥 INICIALES DINÁMICAS
+
                     val iniciales = userName
                         .split(" ")
                         .mapNotNull { it.firstOrNull()?.toString() }
@@ -98,7 +98,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // 🔹 CARDS
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -119,7 +119,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // 🔹 INVENTARIO RECIENTE
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -138,7 +138,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // 🔥 LISTA DE PRODUCTOS
+
             if (recentProducts.isEmpty()) {
 
                 Text(

@@ -28,7 +28,7 @@ fun AddProductScreen(navController: NavController, viewModel: ProductViewModel) 
     var cantidad by remember { mutableStateOf("") }
     var descripcion by remember { mutableStateOf("") }
 
-    var isSaving by remember { mutableStateOf(false) } // 🔥 evita duplicados
+    var isSaving by remember { mutableStateOf(false) }
 
     val primaryColor = Color(0xFF243B53)
     val lightGray = Color(0xFFF4F6F8)
@@ -123,7 +123,7 @@ fun AddProductScreen(navController: NavController, viewModel: ProductViewModel) 
 
                     viewModel.addProduct(producto)
 
-                    navController.popBackStack() // 🔥 IMPORTANTE
+                    navController.popBackStack()
                 },
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = orange)

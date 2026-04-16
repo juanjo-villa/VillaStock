@@ -19,7 +19,7 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun userDao(): UserDao
 
-    // 🔥 ESTA LÍNEA ES LA QUE TE FALTA
+
     abstract fun productDao(): ProductDao
 
     companion object {
@@ -33,7 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "villastock_db"
                 )
-                    .fallbackToDestructiveMigration() // 🔥 evita errores al cambiar versión
+                    .fallbackToDestructiveMigration()
                     .build()
 
                 INSTANCE = instance

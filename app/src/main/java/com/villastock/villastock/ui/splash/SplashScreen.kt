@@ -81,7 +81,7 @@ fun SplashScreen(
 
         }
 
-        // Indicador de carga (3 puntos)
+
         Row(
             modifier = Modifier
                 .align(Alignment.BottomCenter)

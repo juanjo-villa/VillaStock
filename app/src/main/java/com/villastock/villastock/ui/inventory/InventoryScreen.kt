@@ -40,7 +40,7 @@ fun InventoryScreen(navController: NavController, viewModel: ProductViewModel) {
     }
 
     val filteredProducts = viewModel.products
-        .sortedByDescending { it.id } // 🔥 NUEVOS ARRIBA
+        .sortedByDescending { it.id }
         .filter {
             (selectedFilter == "Todos" || it.categoria == selectedFilter) &&
                     it.nombre.contains(search, ignoreCase = true)
