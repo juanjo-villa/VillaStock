@@ -1,4 +1,5 @@
 plugins {
+    id("com.google.gms.google-services")
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
@@ -68,6 +69,9 @@ dependencies {
     implementation("androidx.room:room-runtime:2.7.0-alpha11")
     ksp("androidx.room:room-compiler:2.7.0-alpha11")
     implementation("androidx.room:room-ktx:2.7.0-alpha11")
-
+    // Importar la plataforma (BOM) de Firebase
+    implementation(platform("com.google.firebase:firebase-bom:32.8.0"))
+    // Agregar la dependencia de la base de datos (Firestore)
+    implementation("com.google.firebase:firebase-firestore")
 
 }
