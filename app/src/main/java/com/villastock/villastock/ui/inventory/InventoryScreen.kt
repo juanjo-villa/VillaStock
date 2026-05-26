@@ -25,7 +25,11 @@ import com.villastock.villastock.viewmodel.ProductViewModel
 import com.villastock.villastock.data.local.entity.ProductEntity
 
 @Composable
-fun InventoryScreen(navController: NavController, viewModel: ProductViewModel) {
+fun InventoryScreen(
+    navController: NavController,
+    viewModel: ProductViewModel,
+    userEmail: String // 1. MODIFICADO AQUÍ: Agregamos el email como parámetro obligatorio
+) {
 
     val primaryColor = Color(0xFF243B53)
     val lightGray = Color(0xFFF4F6F8)
@@ -35,8 +39,9 @@ fun InventoryScreen(navController: NavController, viewModel: ProductViewModel) {
 
     val filters = listOf("Todos", "Hombre", "Mujer", "Infantil", "Accesorios")
 
-    LaunchedEffect(Unit) {
-        viewModel.loadProducts()
+    // 2. MODIFICADO AQUÍ: Escuchamos los cambios de userEmail y filtramos por el usuario activo
+    LaunchedEffect(userEmail) {
+        viewModel.loadProducts(userEmail)
     }
 
     val filteredProducts = viewModel.products
@@ -121,9 +126,9 @@ fun InventoryScreen(navController: NavController, viewModel: ProductViewModel) {
     }
 }
 
+// La función ProductCard queda idéntica...
 @Composable
 fun ProductCard(product: ProductEntity) {
-
     val primaryColor = Color(0xFF243B53)
     val orange = Color(0xFFE67E22)
 
@@ -134,14 +139,12 @@ fun ProductCard(product: ProductEntity) {
     }
 
     Card(shape = RoundedCornerShape(20.dp)) {
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-
             Box(
                 modifier = Modifier
                     .size(50.dp)
@@ -154,19 +157,12 @@ fun ProductCard(product: ProductEntity) {
             Spacer(Modifier.width(12.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-
                 Text(product.nombre, fontSize = 16.sp, color = primaryColor)
-
                 Text(product.categoria, color = Color.Gray, fontSize = 12.sp)
-
                 Spacer(Modifier.height(6.dp))
-
                 Row(verticalAlignment = Alignment.CenterVertically) {
-
                     Text("$${product.precio}", color = orange)
-
                     Spacer(Modifier.width(10.dp))
-
                     Box(
                         modifier = Modifier
                             .background(stockColor, RoundedCornerShape(10.dp))
@@ -176,7 +172,6 @@ fun ProductCard(product: ProductEntity) {
                     }
                 }
             }
-
             Icon(Icons.Default.KeyboardArrowRight, null)
         }
     }

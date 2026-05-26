@@ -5,7 +5,6 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "products")
 data class ProductEntity(
-
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
 
@@ -13,5 +12,8 @@ data class ProductEntity(
     val categoria: String,
     val precio: Double,
     val cantidad: Int,
-    val descripcion: String
+    val descripcion: String,
+
+    // Nueva columna para amarrar el producto al usuario que inició sesión
+    val usuarioEmail: String
 )

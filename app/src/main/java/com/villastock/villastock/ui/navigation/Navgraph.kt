@@ -1,15 +1,15 @@
-package com.villastock.villastock.ui.navigation
-
-
+package com.villastock.villastock.ui.navigation // Ajusta el package si el tuyo es diferente
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.compose.*
-import com.villastock.villastock.ui.addproduct.AddProductScreen
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.villastock.villastock.ui.home.HomeScreen
 import com.villastock.villastock.ui.inventory.InventoryScreen
 import com.villastock.villastock.ui.login.LoginScreen
 import com.villastock.villastock.ui.register.RegisterScreen
 import com.villastock.villastock.ui.splash.SplashScreen
+import com.villastock.villastock.ui.addproduct.AddProductScreen // IMPORTADO AQUÍ
 import android.app.Application
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -22,7 +22,6 @@ import com.villastock.villastock.viewmodel.AuthViewModel
 import com.villastock.villastock.viewmodel.AuthViewModelFactory
 import com.villastock.villastock.viewmodel.ProductViewModel
 import com.villastock.villastock.viewmodel.ProductViewModelFactory
-
 
 @Composable
 fun NavGraph() {
@@ -62,19 +61,31 @@ fun NavGraph() {
         }
 
         composable("home") {
+            // MODIFICADO: Agregamos userEmail extrayéndolo de la sesión activa
             HomeScreen(
                 navController,
                 productViewModel,
-                userName = authViewModel.user?.nombre ?: "Usuario"
+                userName = authViewModel.user?.nombre ?: "Usuario",
+                userEmail = authViewModel.user?.email ?: ""
             )
         }
 
         composable("addProduct") {
-            AddProductScreen(navController, productViewModel)
+            // MODIFICADO: Ahora le inyectamos el authViewModel para que pueda firmar el producto
+            AddProductScreen(
+                navController,
+                productViewModel,
+                authViewModel
+            )
         }
 
         composable("inventory") {
-            InventoryScreen(navController, productViewModel)
+            // MODIFICADO: Le pasamos el email para que liste solo lo de este usuario
+            InventoryScreen(
+                navController,
+                productViewModel,
+                userEmail = authViewModel.user?.email ?: ""
+            )
         }
 
         composable("settings") {

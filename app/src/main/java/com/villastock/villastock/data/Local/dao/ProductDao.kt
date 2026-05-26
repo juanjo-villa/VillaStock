@@ -9,6 +9,7 @@ interface ProductDao {
     @Insert
     suspend fun insertProduct(product: ProductEntity)
 
-    @Query("SELECT * FROM products")
-    suspend fun getAllProducts(): List<ProductEntity>
+    // Modificamos esta consulta para filtrar los productos por el email del usuario logueado
+    @Query("SELECT * FROM products WHERE usuarioEmail = :email")
+    suspend fun getProductsByUser(email: String): List<ProductEntity>
 }

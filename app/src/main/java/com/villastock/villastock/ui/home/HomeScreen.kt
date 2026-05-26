@@ -27,11 +27,13 @@ import com.villastock.villastock.ui.home.BottomBar
 fun HomeScreen(
     navController: NavController,
     productViewModel: ProductViewModel,
-    userName: String
+    userName: String,
+    userEmail: String // 1. MODIFICADO AQUÍ: Agregamos el email como parámetro obligatorio
 ) {
 
-    LaunchedEffect(Unit) {
-        productViewModel.loadProducts()
+    // 2. MODIFICADO AQUÍ: Le pasamos el email al cargar para que filtre tu inventario
+    LaunchedEffect(userEmail) {
+        productViewModel.loadProducts(userEmail)
     }
 
     val products = productViewModel.products
@@ -58,7 +60,6 @@ fun HomeScreen(
                 .padding(16.dp)
         ) {
 
-
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -66,7 +67,6 @@ fun HomeScreen(
             ) {
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-
 
                     val iniciales = userName
                         .split(" ")
@@ -98,7 +98,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -119,7 +118,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -137,7 +135,6 @@ fun HomeScreen(
             }
 
             Spacer(modifier = Modifier.height(20.dp))
-
 
             if (recentProducts.isEmpty()) {
 
@@ -159,26 +156,19 @@ fun HomeScreen(
     }
 }
 
+// Las funciones CardItem y ProductCard quedan exactamente iguales...
 @Composable
 fun CardItem(title: String, subtitle: String, icon: ImageVector) {
-
     Card(
         modifier = Modifier
             .width(160.dp)
             .height(120.dp),
         shape = RoundedCornerShape(20.dp)
     ) {
-
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
-
+        Column(modifier = Modifier.padding(16.dp)) {
             Icon(icon, null)
-
             Spacer(modifier = Modifier.height(10.dp))
-
             Text(title, fontSize = 20.sp)
-
             Text(subtitle, color = Color.Gray)
         }
     }
@@ -186,7 +176,6 @@ fun CardItem(title: String, subtitle: String, icon: ImageVector) {
 
 @Composable
 fun ProductCard(product: ProductEntity) {
-
     val primaryColor = Color(0xFF243B53)
     val orange = Color(0xFFE67E22)
 
@@ -197,14 +186,12 @@ fun ProductCard(product: ProductEntity) {
     }
 
     Card(shape = RoundedCornerShape(20.dp)) {
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-
             Box(
                 modifier = Modifier
                     .size(50.dp)
@@ -217,19 +204,12 @@ fun ProductCard(product: ProductEntity) {
             Spacer(Modifier.width(12.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-
                 Text(product.nombre, fontSize = 16.sp, color = primaryColor)
-
                 Text(product.categoria, color = Color.Gray, fontSize = 12.sp)
-
                 Spacer(Modifier.height(6.dp))
-
                 Row(verticalAlignment = Alignment.CenterVertically) {
-
                     Text("$${product.precio}", color = orange)
-
                     Spacer(Modifier.width(10.dp))
-
                     Box(
                         modifier = Modifier
                             .background(stockColor, RoundedCornerShape(10.dp))
@@ -239,7 +219,6 @@ fun ProductCard(product: ProductEntity) {
                     }
                 }
             }
-
             Icon(Icons.Default.KeyboardArrowRight, null)
         }
     }

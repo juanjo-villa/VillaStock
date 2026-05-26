@@ -17,10 +17,15 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.villastock.villastock.ui.home.BottomBar
 import com.villastock.villastock.viewmodel.ProductViewModel
+import com.villastock.villastock.viewmodel.AuthViewModel // MODIFICADO AQUÍ: Añadimos el import
 import com.villastock.villastock.data.local.entity.ProductEntity
 
 @Composable
-fun AddProductScreen(navController: NavController, viewModel: ProductViewModel) {
+fun AddProductScreen(
+    navController: NavController,
+    viewModel: ProductViewModel,
+    authViewModel: AuthViewModel // MODIFICADO AQUÍ: Recibimos el AuthViewModel como parámetro
+) {
 
     var nombre by remember { mutableStateOf("") }
     var categoria by remember { mutableStateOf("Hombre") }
@@ -113,12 +118,16 @@ fun AddProductScreen(navController: NavController, viewModel: ProductViewModel) 
 
                     isSaving = true
 
+                    // MODIFICADO AQUÍ: Obtenemos el correo activo. Si por alguna razón es nulo, le ponemos un texto por defecto.
+                    val emailActivo = authViewModel.user?.email ?: "sin_usuario"
+
                     val producto = ProductEntity(
                         nombre = nombre,
                         categoria = categoria,
                         precio = precio.toDoubleOrNull() ?: 0.0,
                         cantidad = cantidad.toIntOrNull() ?: 0,
-                        descripcion = descripcion
+                        descripcion = descripcion,
+                        usuarioEmail = emailActivo // MODIFICADO AQUÍ: Le pasamos el parámetro que faltaba
                     )
 
                     viewModel.addProduct(producto)
